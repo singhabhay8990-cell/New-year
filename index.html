@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year Bittu ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #2a0826 0%, #120312 60%, #070107 100%);
+      color: #fff;
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Floating Glowing Hearts */
+    .hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -50px;
+      animation: floatUp linear forwards;
+      filter: drop-shadow(0 0 10px rgba(255, 65, 130, 0.95));
+      opacity: 0.9;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.7) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(-110dvh) scale(1.25) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* Music Toggle Pill */
+    .music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 120, 175, 0.45);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 45, 117, 0.4);
+    }
+
+    /* Screens */
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.95);
+    }
+
+    /* Screen 1: Countdown */
+    #countdown-number {
+      font-size: 130px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ff4d94, #ffbe0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 28px rgba(255, 77, 148, 0.85));
+      animation: pulsePop 0.9s infinite ease-in-out;
+    }
+
+    .countdown-sub {
+      margin-top: 12px;
+      font-size: 16px;
+      letter-spacing: 2px;
+      color: #ffd1e3;
+      text-transform: uppercase;
+    }
+
+    @keyframes pulsePop {
+      0%, 100% { transform: scale(0.9); }
+      50% { transform: scale(1.12); }
+    }
+
+    /* Screen 2: Photo Swipe Gallery */
+    .badge {
+      background: rgba(255, 77, 148, 0.18);
+      border: 1px solid rgba(255, 150, 195, 0.45);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: #ffd6e7;
+      margin-bottom: 16px;
+      box-shadow: 0 0 15px rgba(255, 77, 148, 0.35);
+    }
+
+    .card-wrapper {
+      width: 100%;
+      max-width: 340px;
+      height: 56dvh;
+      max-height: 440px;
+      border-radius: 24px;
+      padding: 4px;
+      background: linear-gradient(135deg, #ff4d94, #ffbe0b, #ff2a7a);
+      box-shadow: 0 0 30px rgba(255, 65, 130, 0.55);
+      position: relative;
+      touch-action: pan-y;
+    }
+
+    .photo-card {
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      background: #1a0617;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .photo-overlay {
+      position: absolute;
+      bottom: 0;
+      inset-x: 0;
+      padding: 18px 16px 14px;
+      background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .counter-pill {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      border-radius: 999px;
+      background: #ffbe0b;
+      box-shadow: 0 0 10px #ffbe0b;
+    }
+
+    .btn-group {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 16px;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-swipe {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-more {
+      background: linear-gradient(90deg, #ff2a7a, #ff8c00);
+      color: #fff;
+      font-size: 16px;
+      box-shadow: 0 6px 24px rgba(255, 42, 122, 0.55);
+    }
+
+    /* Screen 3: Final Wish Page */
+    #fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .wish-box {
+      position: relative;
+      z-index: 15;
+      max-width: 360px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 130, 185, 0.45);
+      border-radius: 28px;
+      padding: 32px 22px;
+      box-shadow: 0 0 40px rgba(255, 45, 117, 0.45);
+    }
+
+    .year-tag {
+      font-size: 14px;
+      letter-spacing: 3px;
+      color: #ffbe0b;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .wish-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 46px;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #fff, #ff9ec7, #ffbe0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 14px rgba(255, 77, 148, 0.7));
+      margin-bottom: 10px;
+    }
+
+    .bittu-name {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #ff4d94;
+      text-shadow: 0 0 20px rgba(255, 77, 148, 0.95);
+      margin-bottom: 16px;
+    }
+
+    .wish-msg {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #ffe6f0;
+      margin-bottom: 22px;
+    }
+
+    .btn-replay {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Song -->
+  <audio id="bg-music" src="song.mp3" loop preload="auto"></audio>
+
+  <!-- Music Control -->
+  <button class="music-btn" id="music-toggle" onclick="toggleMusic()">🎵 Play Music</button>
+
+  <!-- Floating Glowing Hearts -->
+  <div class="hearts-container" id="hearts-container"></div>
+
+  <!-- Screen 1: Countdown -->
+  <div class="screen" id="screen-countdown">
+    <div id="countdown-number">3</div>
+    <div class="countdown-sub">A Special Surprise For You ✨</div>
+  </div>
+
+  <!-- Screen 2: Photo Gallery -->
+  <div class="screen hidden" id="screen-gallery">
+    <div class="badge">✨ SWEET MEMORIES ✨</div>
+
+    <div class="card-wrapper" id="swipe-area">
+      <div class="photo-card">
+        <img id="current-photo" src="photo1.jpg" alt="Memory Photo" />
+        <div class="photo-overlay">
+          <span id="photo-caption">Cutest Smile ❤️</span>
+          <span class="counter-pill" id="photo-counter">1 / 3</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dots">
+      <div class="dot active" id="dot-0"></div>
+      <div class="dot" id="dot-1"></div>
+      <div class="dot" id="dot-2"></div>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-swipe" onclick="nextPhoto()">Swipe / Next Photo 👉</button>
+      <button class="btn btn-more" onclick="openFinalWish()">More ✨</button>
+    </div>
+  </div>
+
+  <!-- Screen 3: Final New Year Wish -->
+  <div class="screen hidden" id="screen-wish">
+    <canvas id="fireworks-canvas"></canvas>
+    <div class="wish-box">
+      <div class="year-tag">✨ HAPPY NEW YEAR 2027 ✨</div>
+      <div class="wish-title">Wishing you a very Happy New Year my dear</div>
+      <div class="bittu-name">BITTU ❤️</div>
+      <p class="wish-msg">
+        May this new year bring endless smiles, happiness, and every dream you wish for. Stay blessed and keep shining always! 💖✨
+      </p>
+      <button class="btn-replay" onclick="location.reload()">Watch Again ↻</button>
+    </div>
+  </div>
+
+  <script>
+    // 1. Photos Configuration (Keep photo1.jpg, photo2.jpg, photo3.jpg in same folder)
+    const photos = [
+      { src: 'photo1.jpg', caption: 'Cutest Smile ❤️' },
+      { src: 'photo2.jpg', caption: 'Precious Moment ✨' },
+      { src: 'photo3.jpg', caption: 'Always Gorgeous 💖' }
+    ];
+    let currentIndex = 0;
+
+    // 2. Background Music Handling
+    const audio = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-toggle');
+    let isPlaying = false;
+
+    function startMusic() {
+      if (!isPlaying) {
+        audio.play().then(() => {
+          isPlaying = true;
+          musicBtn.textContent = '🔊 Music On';
+        }).catch(() => {});
+      }
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        audio.pause();
+        isPlaying = false;
+        musicBtn.textContent = '🔇 Music Off';
+      } else {
+        audio.play().then(() => {
+          isPlaying = true;
+          musicBtn.textContent = '🔊 Music On';
+        }).catch(() => {});
+      }
+    }
+
+    // Auto-start music on first touch/click anywhere (Mobile browser policy)
+    document.body.addEventListener('click', startMusic, { once: true });
+    document.body.addEventListener('touchstart', startMusic, { once: true });
+
+    // 3. Countdown Logic (3 -> 2 -> 1)
+    let count = 3;
+    const countEl = document.getElementById('countdown-number');
+    const countdownScreen = document.getElementById('screen-countdown');
+    const galleryScreen = document.getElementById('screen-gallery');
+
+    const timer = setInterval(() => {
+      count--;
+      if (count > 0) {
+        countEl.textContent = count;
+      } else {
+        clearInterval(timer);
+        countdownScreen.classList.add('hidden');
+        galleryScreen.classList.remove('hidden');
+      }
+    }, 1000);
+
+    // 4. Photo Swipe & Button Logic
+    function updatePhoto() {
+      const img = document.getElementById('current-photo');
+      img.style.opacity = '0.2';
+      setTimeout(() => {
+        img.src = photos[currentIndex].src;
+        document.getElementById('photo-caption').textContent = photos[currentIndex].caption;
+        document.getElementById('photo-counter').textContent = `${currentIndex + 1} / ${photos.length}`;
+        img.style.opacity = '1';
+      }, 150);
+
+      document.querySelectorAll('.dot').forEach((d, idx) => {
+        d.classList.toggle('active', idx === currentIndex);
+      });
+    }
+
+    function nextPhoto() {
+      startMusic();
+      currentIndex = (currentIndex + 1) % photos.length;
+      updatePhoto();
+    }
+
+    function prevPhoto() {
+      startMusic();
+      currentIndex = (currentIndex - 1 + photos.length) % photos.length;
+      updatePhoto();
+    }
+
+    // Touch Swipe Gesture Support
+    let touchStartX = 0;
+    const swipeArea = document.getElementById('swipe-area');
+    swipeArea.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+    swipeArea.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 40) {
+        diff > 0 ? nextPhoto() : prevPhoto();
+      }
+    });
+
+    // 5. Open Final Wish Screen + Fireworks
+    function openFinalWish() {
+      startMusic();
+      galleryScreen.classList.add('hidden');
+      document.getElementById('screen-wish').classList.remove('hidden');
+      startFireworks();
+    }
+
+    // 6. Continuous Glowing Hearts Spawner
+    const heartsContainer = document.getElementById('hearts-container');
+    const heartEmojis = ['❤️', '💖', '💕', '💗', '💓', '✨'];
+
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart';
+      heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      heart.style.left = Math.random() * 95 + 'vw';
+      heart.style.fontSize = (18 + Math.random() * 20) + 'px';
+      const duration = 3.5 + Math.random() * 3;
+      heart.style.animationDuration = duration + 's';
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), duration * 1000);
+    }, 350);
+
+    // 7. Simple Fireworks Animation on Final Screen
+    function startFireworks() {
+      const canvas = document.getElementById('fireworks-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      let particles = [];
+
+      function createBurst() {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * (canvas.height * 0.5);
+        const colors = ['#ff4d94', '#ffbe0b', '#00f5d4', '#ff2a7a', '#ffffff'];
+        for (let i = 0; i < 36; i++) {
+          const angle = (Math.PI * 2 * i) / 36;
+          const speed = 1.5 + Math.random() * 3.5;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+      }
+
+      setInterval(createBurst, 900);
+      createBurst();
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p, i) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.04;
+          p.alpha -= 0.015;
+          ctx.globalAlpha = Math.max(p.alpha, 0);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+          if (p.alpha <= 0) particles.splice(i, 1);
+        });
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+  </script>
+</body>
+</html>
